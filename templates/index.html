@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard predictions BVMT</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <nav class="app-nav">
+    <a class="brand" href="#top" aria-label="Retour en haut">
+      <span class="brand-mark">BV</span>
+      <span>BVMT Forecast</span>
+    </a>
+    <div class="nav-links">
+      <a href="#Synthese-globale">Synthese</a>
+      {% for item in companies %}
+        <a href="#{{ item.company }}">{{ item.company }}</a>
+      {% endfor %}
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer le theme">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="theme-label">Mode sombre</span>
+    </button>
+  </nav>
+
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Dashboard prediction</p>
+        <h1>Visualisation des predictions BVMT</h1>
+        <p class="subtle">Resultats du notebook de prediction : comparaison des modeles, previsions a {{ global_stats.horizon }} jours et synthese des performances.</p>
+      </div>
+      <aside class="hero-panel" aria-label="Resume du meilleur resultat">
+        <span>Top performance</span>
+        <strong>{{ global_stats.best_company }}</strong>
+        <small>MAPE {{ global_stats.best_mape }}% sur la periode {{ global_stats.period }}</small>
+      </aside>
+    </section>
+
+    <section class="kpis">
+      <article>
+        <div class="kpi-icon">01</div>
+        <span>Meilleur MAPE global</span>
+        <strong>{{ global_stats.best_company }}</strong>
+        <small>{{ global_stats.best_mape }}%</small>
+      </article>
+      <article>
+        <div class="kpi-icon">02</div>
+        <span>MAPE moyen</span>
+        <strong>{{ global_stats.average_mape }}%</strong>
+        <small>sur toutes les entreprises</small>
+      </article>
+      <article>
+        <div class="kpi-icon">03</div>
+        <span>Horizon</span>
+        <strong>{{ global_stats.horizon }} jours</strong>
+        <small>jours ouvres prevus</small>
+      </article>
+      <article>
+        <div class="kpi-icon">04</div>
+        <span>Periode</span>
+        <strong>{{ global_stats.period }}</strong>
+        <small>historique utilise</small>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Performance par entreprise</h2>
+      <div class="company-grid">
+        {% for item in companies %}
+          <a class="company-card" href="#{{ item.company }}">
+            <span class="company-name">{{ item.company }}</span>
+            <strong>{{ item.best_model }}</strong>
+            <small>MAPE {{ item.mape }}%</small>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if visuals_by_section.get('Synthese globale') %}
+      <section class="visual-section" id="Synthese-globale">
+        <header>
+          <div>
+            <p class="section-kicker">Vue ensemble</p>
+            <h2>Synthese globale</h2>
+          </div>
+          <p>Lecture transversale des performances et des previsions.</p>
+        </header>
+        <div class="visual-grid global">
+          {% for visual in visuals_by_section.get('Synthese globale') %}
+            <figure>
+              <button class="image-button" type="button" data-fullsrc="{{ url_for('static', filename='prediction_visuals/' ~ visual.file) }}" data-title="{{ visual.title }}">
+                <img src="{{ url_for('static', filename='prediction_visuals/' ~ visual.file) }}" alt="{{ visual.title }}">
+              </button>
+              <figcaption>{{ visual.title }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% for company in companies %}
+      {% set visuals = visuals_by_section.get(company.company, []) %}
+      <section class="visual-section" id="{{ company.company }}">
+        <header>
+          <div>
+            <p class="section-kicker">Entreprise</p>
+            <h2>{{ company.company }}</h2>
+          </div>
+          <p>Meilleur modele : {{ company.best_model }} | MAPE {{ company.mape }}%</p>
+        </header>
+        {% if visuals %}
+          <div class="visual-grid">
+            {% for visual in visuals %}
+              <figure>
+                <button class="image-button" type="button" data-fullsrc="{{ url_for('static', filename='prediction_visuals/' ~ visual.file) }}" data-title="{{ company.company }} - {{ visual.title }}">
+                  <img src="{{ url_for('static', filename='prediction_visuals/' ~ visual.file) }}" alt="{{ visual.title }} {{ company.company }}">
+                </button>
+                <figcaption>{{ visual.title }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="notice">
+            <p>Aucun visuel extrait pour cette entreprise.</p>
+          </div>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image plein ecran">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <div class="lightbox-content">
+      <img id="lightbox-image" src="" alt="">
+      <p id="lightbox-title"></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const closeButton = document.querySelector(".lightbox-close");
+
+    function openLightbox(src, title) {
+      lightboxImage.src = src;
+      lightboxImage.alt = title;
+      lightboxTitle.textContent = title;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+      lightboxImage.src = "";
+    }
+
+    document.querySelectorAll(".image-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        openLightbox(button.dataset.fullsrc, button.dataset.title);
+      });
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+uploads/
+outputs/
+models/
+flask_stdout.log
+flask_stderr.log
+.venv/
+venv/

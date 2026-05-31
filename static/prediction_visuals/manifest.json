@@ -1,0 +1,122 @@
+[
+  {
+    "section": "SIAME",
+    "title": "Analyse exploratoire",
+    "file": "SIAME_eda.png"
+  },
+  {
+    "section": "SIAME",
+    "title": "Modeles vs reel",
+    "file": "SIAME_comparaison_modeles.png"
+  },
+  {
+    "section": "SIAME",
+    "title": "Prevision 30 jours",
+    "file": "SIAME_prevision_30j.png"
+  },
+  {
+    "section": "ASSAD",
+    "title": "Analyse exploratoire",
+    "file": "ASSAD_eda.png"
+  },
+  {
+    "section": "ASSAD",
+    "title": "Modeles vs reel",
+    "file": "ASSAD_comparaison_modeles.png"
+  },
+  {
+    "section": "ASSAD",
+    "title": "Prevision 30 jours",
+    "file": "ASSAD_prevision_30j.png"
+  },
+  {
+    "section": "SAH",
+    "title": "Analyse exploratoire",
+    "file": "SAH_eda.png"
+  },
+  {
+    "section": "SAH",
+    "title": "Modeles vs reel",
+    "file": "SAH_comparaison_modeles.png"
+  },
+  {
+    "section": "SAH",
+    "title": "Prevision 30 jours",
+    "file": "SAH_prevision_30j.png"
+  },
+  {
+    "section": "SOMOCER",
+    "title": "Analyse exploratoire",
+    "file": "SOMOCER_eda.png"
+  },
+  {
+    "section": "SOMOCER",
+    "title": "Modeles vs reel",
+    "file": "SOMOCER_comparaison_modeles.png"
+  },
+  {
+    "section": "SOMOCER",
+    "title": "Prevision 30 jours",
+    "file": "SOMOCER_prevision_30j.png"
+  },
+  {
+    "section": "SOTUVER",
+    "title": "Analyse exploratoire",
+    "file": "SOTUVER_eda.png"
+  },
+  {
+    "section": "SOTUVER",
+    "title": "Modeles vs reel",
+    "file": "SOTUVER_comparaison_modeles.png"
+  },
+  {
+    "section": "SOTUVER",
+    "title": "Prevision 30 jours",
+    "file": "SOTUVER_prevision_30j.png"
+  },
+  {
+    "section": "STIP",
+    "title": "Analyse exploratoire",
+    "file": "STIP_eda.png"
+  },
+  {
+    "section": "STIP",
+    "title": "Modeles vs reel",
+    "file": "STIP_comparaison_modeles.png"
+  },
+  {
+    "section": "STIP",
+    "title": "Prevision 30 jours",
+    "file": "STIP_prevision_30j.png"
+  },
+  {
+    "section": "ALKIMIA",
+    "title": "Analyse exploratoire",
+    "file": "ALKIMIA_eda.png"
+  },
+  {
+    "section": "ALKIMIA",
+    "title": "Modeles vs reel",
+    "file": "ALKIMIA_comparaison_modeles.png"
+  },
+  {
+    "section": "ALKIMIA",
+    "title": "Prevision 30 jours",
+    "file": "ALKIMIA_prevision_30j.png"
+  },
+  {
+    "section": "Synthese globale",
+    "title": "Heatmap MAPE globale",
+    "file": "heatmap_mape_global.png"
+  },
+  {
+    "section": "Synthese globale",
+    "title": "Meilleur MAPE par entreprise",
+    "file": "mape_par_entreprise.png"
+  },
+  {
+    "section": "Synthese globale",
+    "title": "Previsions toutes entreprises",
+    "file": "previsions_toutes_entreprises.png"
+  }
+]

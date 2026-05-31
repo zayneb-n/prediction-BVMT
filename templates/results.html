@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultats prediction BVMT</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar">
+      <a href="{{ url_for('index') }}">Nouveau fichier</a>
+      <a href="{{ url_for('download_all') }}">Telecharger outputs</a>
+      <button class="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer le theme">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">Mode sombre</span>
+      </button>
+    </nav>
+
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Resultats</p>
+        <h1>Modeles entraines</h1>
+      </div>
+    </section>
+
+    {% if errors %}
+      <section class="notice">
+        <h2>Erreurs</h2>
+        {% for error in errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% for item in results %}
+      <section class="result">
+        <header>
+          <div>
+            <h2>{{ item.company }}</h2>
+            <p>{{ item.period }} | {{ item.rows }} lignes | dernier cours {{ item.last_close }}</p>
+          </div>
+          <div class="metric">
+            <span>Meilleur modele</span>
+            <strong>{{ item.best_model }}</strong>
+            <small>MAPE {{ item.best_mape }}% | RMSE {{ item.best_rmse }}</small>
+          </div>
+        </header>
+
+        <div class="split">
+          <div>
+            <h3>Scores</h3>
+            <table>
+              <thead>
+                <tr><th>Modele</th><th>RMSE</th><th>MAPE %</th></tr>
+              </thead>
+              <tbody>
+                {% for row in item.metrics %}
+                  <tr><td>{{ row.modele }}</td><td>{{ row.RMSE }}</td><td>{{ row['MAPE_%'] }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Premieres previsions</h3>
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Prevision</th></tr>
+              </thead>
+              <tbody>
+                {% for row in item.forecast[:10] %}
+                  <tr><td>{{ row.date }}</td><td>{{ row.value }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <img class="chart" src="{{ url_for('output_file', filename=item.plot) }}" alt="Graphique {{ item.company }}">
+        <p><a href="{{ url_for('output_file', filename=item.csv) }}">Telecharger les previsions CSV</a></p>
+      </section>
+    {% endfor %}
+  </main>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>
